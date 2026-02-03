@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you be my Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+      font-family: system-ui, sans-serif;
+      padding: 0.5rem;
+      box-sizing: border-box;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      height: 90vh;
+      max-width: 600px;
+      border-radius: 1.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: 2.6rem;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 2rem;
+      color: #555;
+      font-size: 1.2rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-bottom: 2rem;
+      min-height: 60px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.8rem;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, left 0.25s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    #yesBtn {
+      background: #ff4b6e;
+      color: white;
+      box-shadow: 0 8px 18px rgba(255, 75, 110, 0.4);
+    }
+
+    #noBtn {
+      background: #f1f1f1;
+      color: #444;
+    }
+
+    /* Spacer pushes the message WAY lower */
+    .spacer {
+      flex-grow: 1;
+    }
+
+    #message {
+      font-weight: 700;
+      color: #ff4b6e;
+      font-size: 2.6rem;
+      line-height: 1.2;
+      min-height: 3rem;
+      padding: 0 1rem;
+      margin-bottom: 1rem;
+    }
+
+    img {
+      max-width: 240px;
+      margin-top: 1rem;
+      border-radius: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      #message {
+        font-size: 2.2rem;
+      }
+      button {
+        font-size: 1.1rem;
+        padding: 0.7rem 1.4rem;
+      }
+      img {
+        max-width: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine?</h1>
+    <p>Choose wisely.</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💘</button>
+      <button id="noBtn">No 🙅‍♀️</button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    let noClicks = 0;
+    let yesScale = 1;
+
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+
+      // Move NO button sideways
+      const newLeft = noClicks * 50;
+      noBtn.style.left = `${newLeft}px`;
+
+      // If NO button goes off the card, hide it
+      const cardWidth = document.querySelector(".card").offsetWidth;
+      const noRightEdge = noBtn.offsetLeft + noBtn.offsetWidth;
+
+      if (noRightEdge > cardWidth - 20) {
+        noBtn.style.display = "none";
+      }
+
+      // Grow YES button
+      yesScale += 0.4;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (noClicks === 2) {
+        message.innerHTML = `
+          Why? You meanie bum bum 😤<br>
+          <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGJkb2ZmZ3RieDdkMnpuMjdvdnQ5ejY4d3VnNW1tYnBkZWRhcWhqeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ckGndVa23sCk9pae4l/giphy.gif">
+        `;
+        yesScale = 4;
+        yesBtn.style.transform = `scale(${yesScale})`;
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      message.innerHTML = `
+        Yay! I knew you'd say yes 💖<br>
+        <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExajJ5a2ExYWZhaDRmazNyZ2FjdmJveHRra2FoOWU2ODV3bTNyOHczciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/uU3oBlPJTx184/giphy.gif">
+      `;
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>
